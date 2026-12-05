@@ -1,364 +1,186 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="pt-PT">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnóstico e Manutenção - DG 10</title>
-<style>
-	body {
-		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-		background-color: #f8fafc;
-		margin: 0;
-		padding: 24px;
-		color: #1e293b;
-		text-align: center;
-		-webkit-font-smoothing: antialiased;
-	}
-
-	.main-wrapper {
-		max-width: 960px;
-		margin: 0 auto;
-		text-align: left;
-	}
-
-	.dashboard-card {
-		background: #ffffff;
-		border-radius: 8px;
-		border: 1px solid #e2e8f0;
-		padding: 24px;
-		box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-	}
-
-	.header-table {
-		width: 100%;
-		margin-bottom: 25px;
-	}
-
-	.titulo-principal {
-		font-size: 20pt;
-		font-weight: bold;
-		color: #1a202c;
-		margin: 0;
-	}
-
-	.btn-voltar {
-		display: inline-block;
-		padding: 8px 16px;
-		background-color: #edf2f7;
-		color: #4a5568;
-		text-decoration: none;
-		border-radius: 4px;
-		font-weight: bold;
-		font-size: 10pt;
-	}
-	.btn-voltar:hover { background-color: #e2e8f0; }
-
-	.info-banner {
-		background-color: #eff6ff;
-		border-left: 6px solid #2563eb;
-		color: #1e40af;
-		padding: 16px 20px;
-		margin-bottom: 25px;
-		font-weight: bold;
-		font-size: 11.5pt;
-		border-radius: 6px;
-		line-height: 1.5;
-	}
-
-	.formula-box {
-		background-color: #f0fdf4;
-		border: 1.5px solid #bbf7d0;
-		border-left: 6px solid #16a34a;
-		border-radius: 8px;
-		padding: 18px 24px;
-		margin-bottom: 25px;
-		color: #14532d;
-		box-shadow: 0 2px 4px rgba(22, 163, 74, 0.02);
-	}
-
-	.formula-title {
-		font-size: 12pt;
-		font-weight: bold;
-		text-transform: uppercase;
-		margin-bottom: 6px;
-		display: flex;
-		align-items: center;
-		gap: 8px;
-	}
-
-	.formula-text {
-		font-size: 11pt;
-		line-height: 1.5;
-	}
-
-	.section-title {
-		font-size: 12pt;
-		font-weight: bold;
-		text-transform: uppercase;
-		color: #475569;
-		margin-top: 35px;
-		margin-bottom: 16px;
-		border-bottom: 2px solid #edf2f7;
-		padding-bottom: 6px;
-	}
-
-	.check-grid {
-		display: table;
-		width: 100%;
-		border-spacing: 16px;
-		margin-left: -16px;
-		margin-right: -16px;
-	}
-
-	.check-card {
-		display: table-cell;
-		width: 33.33%;
-		background: #ffffff;
-		border: 1px solid #cbd5e1;
-		border-radius: 8px;
-		padding: 12px;
-		box-shadow: 0 2px 4px rgba(0,0,0,0.01);
-		vertical-align: top;
-	}
-
-	.check-img-box {
-		width: 100%;
-		height: 120px;
-		background-color: #f1f5f9;
-		border-radius: 6px;
-		margin-bottom: 10px;
-		overflow: hidden;
-		border: 1px solid #e2e8f0;
-	}
-	.check-img-box img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		background-color: #f8fafc;
-		cursor: zoom-in;
-		transition: transform 0.2s ease;
-	}
-	.check-img-box img:hover { transform: scale(1.05); }
-
-	.check-header {
-		font-size: 8.5pt;
-		font-weight: bold;
-		color: #64748b;
-		text-transform: uppercase;
-		margin-bottom: 4px;
-	}
-
-	.check-value {
-		font-size: 11.5pt;
-		font-weight: bold;
-		color: #0f172a;
-	}
-
-	.table-container {
-		width: 100%;
-		overflow-x: auto;
-		margin-top: 10px;
-	}
-
-	table {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 10.5pt;
-	}
-
-	th {
-		background-color: #f8fafc;
-		color: #475569;
-		font-weight: bold;
-		text-transform: uppercase;
-		font-size: 8.5pt;
-		padding: 12px 10px;
-		border-bottom: 2px solid #cbd5e1;
-		text-align: left;
-	}
-
-	td {
-		padding: 14px 10px;
-		border-bottom: 1px solid #edf2f7;
-		color: #334155;
-		vertical-align: middle;
-		text-align: left;
-	}
-
-	.error-badge {
-		background-color: #fef2f2;
-		color: #dc2626;
-		font-weight: bold;
-		padding: 4px 8px;
-		border-radius: 4px;
-		display: inline-block;
-		font-size: 9.5pt;
-		margin-bottom: 8px;
-	}
-
-	.step-list {
-		margin: 0;
-		padding-left: 18px;
-		line-height: 1.5;
-	}
-	.step-list li { margin-bottom: 4px; }
-	.step-highlight { font-weight: bold; color: #b45309; background-color: #fef08a; padding: 1px 4px; border-radius: 3px; }
-
-	.image-viewer-modal {
-		display: none;
-		position: fixed;
-		z-index: 9999;
-		top: 0; left: 0;
-		width: 100%; height: 100%;
-		background-color: rgba(15, 23, 42, 0.9);
-		align-items: center;
-		justify-content: center;
-		cursor: zoom-out;
-	}
-
-	.modal-content-img {
-		max-width: 85%;
-		max-height: 85%;
-		border-radius: 6px;
-		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-		border: 2px solid #ffffff;
-		background-color: #ffffff;
-		object-fit: contain;
-		animation: abrirSuave 0.2s ease-out;
-	}
-
-	.modal-close-btn {
-		position: absolute;
-		top: 20px; right: 25px;
-		color: #ffffff;
-		font-size: 28pt;
-		font-weight: bold;
-		cursor: pointer;
-		user-select: none;
-	}
-
-	@keyframes abrirSuave {
-		from { transform: scale(0.95); opacity: 0; }
-		to { transform: scale(1); opacity: 1; }
-	}
-</style>
-
-<script language="JavaScript">
-<!--
-function abrirImagemMaior(elementoImg) {
-	var modal = document.getElementById("mdlVisualizador");
-	var modalImg = document.getElementById("imgAmpliada");
-	modal.style.display = "flex";
-	modalImg.src = elementoImg.src;
-	modalImg.alt = elementoImg.alt;
-}
-
-function fecharVisualizador() {
-	var modal = document.getElementById("mdlVisualizador");
-	modal.style.display = "none";
-}
-// -->
-</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manutenção e Diagnóstico • DG10-12</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
-
 <body>
+    <header class="top-bar">
+        <section class="header-container">
+            <section class="header-title">
+                <a href="la1.htm" class="btn-voltar">← Voltar</a>
+                <button onclick="window.print()" class="btn-print">🖨️ Imprimir / PDF</button>
+                <h1>🛠 Diagnóstico e Manutenção <span class="badge-machine">DG10-12</span></h1>
+            </section>
+            <section class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Pesquisar erro ou consumível (ex: 550, retificador, filtro, acido, helioclean)...">
+            </section>
+        </section>
+    </header>
 
-<div class="main-wrapper">
-	<div class="dashboard-card">
-		
-		<table class="header-table" border="0" cellpadding="0" cellspacing="0">
-			<tr>
-				<td><h1 class="titulo-principal">Manutenção e Diagnóstico &bull; DG 10</h1></td>
-				<td align="right"><a href="javascript:history.back()" class="btn-voltar">&larr; Voltar</a></td>
-			</tr>
-		</table>
+    <main class="container">
+        <section class="alerts-grid">
+            <article class="alert-box alert-warning">
+                <strong>⚠️ NÍVEL DE REFERÊNCIA DO TANQUE</strong>
+                O nível padrão do banho na DG10-12 é de <b>550 Litros</b>. Se o nível baixar, o banho deixa de tocar no cilindro e provoca falha de retificador.
+            </article>
+            <article class="alert-box alert-info">
+                <strong>🧪 RESUMO DE CONSUMÍVEIS SEMANAIS</strong>
+                • <b>HELIO®Clean Copper:</b> ~20 Lt/semana (150 g/l)<br>
+                • <b>Ácido Sulfúrico (98%):</b> ~35 Lt/semana (3 Lt por 100 Lt água)<br>
+                • <b>Filtro Kaspar Walter 1µ 20":</b> 1 unidade/semana (Ref. 119560)
+            </article>
+        </section>
 
-		<!-- Caixa 1: Composição do Banho Otimizada -->
-		<div class="formula-box" style="margin-bottom: 16px;">
-			<div class="formula-title">🧪 COMPOSIÇÃO DO BANHO (Helio Clean Copper) :</div>
-			<div class="formula-text">
-				O banho é composto por 500 Lt de água desmineralizada e 50 Lt de <strong>Helio Clean Copper</strong>.
-			</div>
-		</div>
+        <section class="quick-actions">
+            <article class="quick-card" onclick="filtrarPorTexto('retificador')">
+                <span class="quick-icon">⚡</span>
+                <span class="quick-info">
+                    <h3>1. Falha de Retificador</h3>
+                    <span>Verificar nível (550 Lt) e filtro</span>
+                </span>
+            </article>
+            <article class="quick-card" onclick="filtrarPorTexto('HELIO')">
+                <span class="quick-icon">🧴</span>
+                <span class="quick-info">
+                    <h3>2. HELIO®Clean Copper</h3>
+                    <span>Dosagem e parâmetros</span>
+                </span>
+            </article>
+            <article class="quick-card" onclick="filtrarPorTexto('Filtro')">
+                <span class="quick-icon">🛢️</span>
+                <span class="quick-info">
+                    <h3>3. Filtro 1µ de 20"</h3>
+                    <span>Ref. 119560 Kaspar Walter</span>
+                </span>
+            </article>
+            <article class="quick-card" onclick="filtrarPorTexto('sulfúrico')">
+                <span class="quick-icon">⚗️</span>
+                <span class="quick-info">
+                    <h3>4. Ácido Sulfúrico 98%</h3>
+                    <span>Diluição e densidade</span>
+                </span>
+            </article>
+        </section>
 
-		<!-- Caixa 2: Fórmula do Decapante -->
-		<div class="formula-box" style="margin-bottom: 25px; background-color: #fef8f8; border-color: #fecaca; border-left-color: #ef4444; color: #7f1d1d;">
-			<div class="formula-title" style="color: #991b1b;">🧪 FÓRMULA DO DECAPANTE :</div>
-			<div class="formula-text">
-				Adicionar <strong>3 Litros</strong> de ácido sulfúrico por cada <strong>100 Litros</strong> de água desmineralizada.
-			</div>
-		</div>
-		<div class="section-title">🔍 Parâmetros Originais e Trocar Cones (Clique para ampliar)</div>
-		<div class="check-grid">
-			
-			<div class="check-card">
-				<div class="check-img-box">
-					<img src="images/dg10_cones.png" alt="Verificação de Cones e Encaixes" onclick="abrirImagemMaior(this)">
-				</div>
-				<div class="check-header">1. Estado dos Cones</div>
-				<div class="check-value">Trocar Cones DG10</div>
-			</div>
-			
-			<div class="check-card">
-				<div class="check-img-box">
-					<img src="images/dg10_deposito.png" alt="Verificação do Depósito de Aditivo" onclick="abrirImagemMaior(this)">
-				</div>
-				<div class="check-header">2. Depósito Aditivo</div>
-				<div class="check-value">Verificar Nível</div>
-			</div>
-			
-			<div class="check-card">
-				<div class="check-img-box">
-					<img src="images/dg10_produtos.png" alt="Produtos Químicos DG10" onclick="abrirImagemMaior(this)">
-				</div>
-				<div class="check-header">3. Configurações</div>
-				<div class="check-value">Parâmetros Originais</div>
-			</div>
-			
-		</div>
+        <nav class="filters">
+            <button class="filter-btn active" data-cat="todos">Todos</button>
+            <button class="filter-btn" data-cat="Avarias">🚨 Avarias</button>
+            <button class="filter-btn" data-cat="Consumiveis">🧪 Consumíveis & Químicos</button>
+            <span class="results-count" id="resultsCount"></span>
+        </nav>
 
-		<div class="section-title">🛠 Lista de Erros e Procedimentos Corretivos</div>
-		<div class="table-container">
-			<table border="0" cellpadding="0" cellspacing="0">
-				<thead>
-					<tr>
-						<th style="width: 25%;">Código / Tipo de Erro</th>
-						<th style="width: 30%;">Componente / Referência</th>
-						<th style="width: 45%;">Ação Corretiva e Manutenção</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td>
-							<span class="error-badge">Falha de retificador</span>
-						</td>
-						<td>
-							<div class="check-card" style="display: block; width: auto; max-width: 180px; margin: 0;">
-								<div class="check-img-box" style="height: 95px; margin-bottom: 6px;">
-									<img src="images/retificador_dg10.png" alt="Retificador DG 10" onclick="abrirImagemMaior(this)">
-								</div>
-								<div class="check-header" style="font-size: 8pt; text-align: center;">Retificador DG 10</div>
-							</div>
-						</td>
-						<td>
-							<ol class="step-list">
-								<li>Verificar nível do banho.</li>
-								<li>Verificar se a bomba está desobstruída.</li>
-								<li><span class="step-highlight">Verificar contatos do cilindro</span>, sendo que alguns utilizam peças e podem as mesmas estar a provocar isolamento. Caso os passos anteriores falhem e estiver um cilindro dentro da máquina, é importante secar bem o cilindro antes de o retirar para verificar este passo. Normalmente este erro dá ainda com o banho em cima sem lançar ácido para o cilindro, pelo que, estando ainda envolvido com o desengordurante, não existe o perigo de oxidar.</li>
-							</ol>
-						</td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
+        <section class="cards-list" id="cardsContainer"></section>
+    </main>
 
-	</div>
-</div>
+    <aside id="imageModal" class="modal" onclick="fecharModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modalImg" src="" alt="Imagem ampliada">
+    </aside>
 
-<div id="mdlVisualizador" class="image-viewer-modal" onclick="fecharVisualizador()">
-	<span class="modal-close-btn" onclick="fecharVisualizador()">&times;</span>
-	<img class="modal-content-img" id="imgAmpliada">
-</div>
-
+    <script>
+        const baseDeDados = [
+            {
+                titulo: "Falha de retificador",
+                categoria: "Avarias",
+                palavrasChave: "falha retificador eletrolito baixo bomba entupida filtro 550 1u 20 kaspar walter",
+                problema: {
+                    descricao: "Erro de falha de retificador causado pelo banho não tocar no cilindro (devido a nível de eletrólito baixo ou bomba/filtro obstruído).",
+                    imagem: "images/dg10 (1).jpg"
+                },
+                passos: [
+                    {
+                        texto: "1. <b>Verificar o nível do banho:</b> Caso esteja demasiado baixo, acrescentar água desmineralizada diretamente no tanque até perfazer <b>550 Lt</b>.",
+                        imagens: []
+                    },
+                    {
+                        texto: "2. <b>Verificar o filtro da bomba:</b> Caso esteja entupido, substituir por um filtro novo de <b>1µ 20\" Kaspar Walter</b> (Ref. 119560).",
+                        imagens: ["images/dg10 (2).jpg"]
+                    }
+                ],
+                conclusao: "✅ Nível reposto a 550 Lt e circulação desobstruída."
+            },
+            {
+                titulo: "Eletrólito baixo",
+                categoria: "Avarias",
+                palavrasChave: "eletrolito baixo nivel tanque agua desmineralizada 550",
+                problema: {
+                    descricao: "Alarme de nível baixo de eletrólito no tanque da DG10-12.",
+                    imagem: "images/dg10 (1).jpg"
+                },
+                passos: [
+                    {
+                        texto: "1. Adicionar <b>água desmineralizada</b> diretamente no tanque até perfazer o nível nominal de <b>550 Lt</b>.",
+                        imagens: []
+                    }
+                ],
+                conclusao: "✅ Nível do tanque estabilizado nos 550 Lt."
+            },
+            {
+                titulo: "HELIO®Clean Copper Concentrate",
+                categoria: "Consumiveis",
+                palavrasChave: "helioclean copper concentrate desengorduramento eletrolitico 150 g/l 30 kg 200 litros temperatura corrente",
+                problema: {
+                    descricao: "Concentrado líquido para desengorduramento eletrolítico de cilindros de aço ou cobre.",
+                    imagem: "images/dg10 (3).jpg"
+                },
+                passos: [
+                    {
+                        texto: "<b>Preparação do Banho (Dosagem Padrão):</b><br>• Concentração recomendada: <b>150 g/l</b> (150 gramas de concentrado para cada 1 litro de água desmineralizada).<br>• Rendimento do bidão: 1 bidão de <b>30 kg</b> prepara exatamente <b>200 Litros</b> de banho pronto.",
+                        imagens: []
+                    },
+                    {
+                        texto: "<b>Parâmetros de Operação:</b><br>• <b>Temperatura:</b> Manter entre 20 °C e 50 °C.<br>• <b>Densidade de Corrente:</b> 8 A/dm² (processo anódico/catódico).<br>• <b>Tempo de Imersão:</b> 1 a 5 minutos (consoante a sujidade residual).",
+                        imagens: []
+                    },
+                    {
+                        texto: "<b>Manutenção Semanal:</b><br>• Correção feita mediante análise química.<br>• Consumo médio semanal: aproximadamente <b>20 Lt</b>.",
+                        imagens: []
+                    }
+                ]
+            },
+            {
+                titulo: "Filtro de 1µ de 20\" (Kaspar Walter)",
+                categoria: "Consumiveis",
+                palavrasChave: "filtro 1u 20 polegadas kaspar walter 119560 polipropileno fio bobinado cartucho",
+                problema: {
+                    descricao: "Cartucho de filtro bobinado oficial Kaspar Walter (Ref. 119560) para purificação contínua dos banhos.",
+                    imagem: "images/dg10 (2).jpg"
+                },
+                passos: [
+                    {
+                        texto: "<b>Especificações Técnicas:</b><br>• <b>Nome Oficial:</b> Filter Cartridge 1 µ 20” (Cartucho de Filtro Bobinado).<br>• <b>Referência (Part No.):</b> 119560.<br>• <b>Grau de Filtragem:</b> 1 Mícron (1 µ) — retém micropartículas para evitar rugosidade ou porosidade no cilindro.<br>• <b>Comprimento:</b> 20 Polegadas (~508 mm) em fio bobinado resistente a ácidos e soluções alcalinas.",
+                        imagens: []
+                    },
+                    {
+                        texto: "<b>Frequência de Substituição:</b><br>• Substituir <b>semanalmente</b> (1 unidade/semana) ou imediatamente em caso de filtro obstruído.",
+                        imagens: []
+                    }
+                ]
+            },
+            {
+                titulo: "Ácido Sulfúrico Concentrado (98%)",
+                categoria: "Consumiveis",
+                palavrasChave: "acido sulfurico concentrado h2so4 98 decapante diluicao 100 3 litros densidade",
+                problema: {
+                    descricao: "Produto químico utilizado no tanque decapante da linha DG10-12.",
+                    imagem: "images/dg10 (4).jpg"
+                },
+                passos: [
+                    {
+                        texto: "<b>Especificações Técnicas:</b><br>• <b>Fórmula:</b> H₂SO₄.<br>• <b>Concentração:</b> 98% (Ácido sulfúrico concentrado).<br>• <b>Densidade:</b> ~1.82 kg/L (um bidão de 40 kg ocupa cerca de 22 litros de volume).",
+                        imagens: []
+                    },
+                    {
+                        texto: "<b>Modo de Utilização e Diluição:</b><br>• <b>Diluição:</b> Por cada <b>100 Lt de água desmineralizada</b> utilizar <b>3 Lt de ácido sulfúrico</b>.<br>• <b>Consumo semanal:</b> Aproximadamente <b>35 Lt</b>.",
+                        imagens: []
+                    }
+                ]
+            }
+        ];
+    </script>
+    <script src="app.js"></script>
 </body>
 </html>

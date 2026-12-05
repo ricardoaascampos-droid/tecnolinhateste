@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manutenção e Diagnóstico • CS01</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header class="top-bar">
+        <section class="header-container">
+            <section class="header-title">
+                <a href="la1.htm" class="btn-voltar">← Voltar</a>
+                <button onclick="window.print()" class="btn-print">🖨️ Imprimir / PDF</button>
+                <h1>🛠 Diagnóstico e Manutenção <span class="badge-machine">CS01</span></h1>
+            </section>
+            <section class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Pesquisar erro, sintoma, parâmetro (ex: grua, aperto, carro, q-trac)...">
+            </section>
+        </section>
+    </header>
+
+    <main class="container">
+        <section class="alerts-grid">
+            <article class="alert-box alert-warning">
+                <strong>⚠️ REGRA PARA DESCARGA DE CILINDRO</strong>
+                Para que a máquina consiga descarregar, o carro de destino tem de estar no estado <b>Carro sem cilindro (vazio)</b> (lugar reservado para o cilindro em máquina).
+            </article>
+            <article class="alert-box alert-info">
+                <strong>🖐️ LEGENDA DOS ÍCONES NO MASTER</strong>
+                <b>Mão verde (polegar cima):</b> Sequência concluída com sucesso.<br>
+                <b>Mão vermelha (polegar baixo):</b> Falha de leitura da grua ou erro na operação — verificar antes de avançar.
+            </article>
+        </section>
+
+        <section class="quick-actions">
+            <article class="quick-card" onclick="filtrarPorTexto('presa')">
+                <span class="quick-icon">🏗️</span>
+                <span class="quick-info">
+                    <h3>1. Grua Presa na Máquina</h3>
+                    <span>Desbloqueio Q-Trac e Master</span>
+                </span>
+            </article>
+            <article class="quick-card" onclick="filtrarPorTexto('buscar')">
+                <span class="quick-icon">🔄</span>
+                <span class="quick-info">
+                    <h3>2. Grua Não Vai Buscar</h3>
+                    <span>Validar sequência e carro</span>
+                </span>
+            </article>
+            <article class="quick-card" onclick="filtrarPorTexto('estados')">
+                <span class="quick-icon">📋</span>
+                <span class="quick-info">
+                    <h3>3. Estados dos Carros</h3>
+                    <span>Cores e ícones no MASTER</span>
+                </span>
+            </article>
+        </section>
+
+        <nav class="filters">
+            <button class="filter-btn active" data-cat="todos">Todos</button>
+            <button class="filter-btn" data-cat="Grua">🏗️ Grua / Q-Trac</button>
+            <button class="filter-btn" data-cat="Sequencia">⚙️ Sequência / Master</button>
+            <button class="filter-btn" data-cat="Procedimentos">📋 Legenda / Carros</button>
+            <span class="results-count" id="resultsCount"></span>
+        </nav>
+
+        <section class="cards-list" id="cardsContainer"></section>
+    </main>
+
+    <aside id="imageModal" class="modal" onclick="fecharModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modalImg" src="" alt="Imagem ampliada">
+    </aside>
+
+    <script src="dados_cs01.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
