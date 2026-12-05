@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manutenção e Diagnóstico • CO12 / CO16</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header class="top-bar">
+        <section class="header-container">
+                        <section class="header-title">
+                <a href="la1.htm" class="btn-voltar">← Voltar</a>
+                <button onclick="window.print()" class="btn-print">🖨️ Imprimir / PDF</button>
+                <h1>🛠 Diagnóstico e Manutenção <span class="badge-machine">CO16</span></h1>
+            </section>
+
+            <section class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Pesquisar erro, sintoma, parâmetro (ex: grua, eletrolito, dureza)...">
+            </section>
+        </section>
+    </header>
+
+    <main class="container">
+        <section class="alerts-grid">
+            <article class="alert-box alert-warning">
+                <strong>⚠️ IMPORTANTE ANTES DE APAGAR ERROS</strong>
+                Verificar sempre o <b>enchimento atual</b> antes de apagar qualquer erro na máquina. Pode determinar se tem de repetir o processo de novo (evitando não conformidades) ou se pode continuar de onde parou.
+            </article>
+            <article class="alert-box alert-info">
+                <strong>🧪 FÓRMULA DE DILUIÇÃO (HelioCuMax GII)</strong>
+                Misturar <b>1 Litro</b> de aditivo (HelioCuMax GII DOSING SOLUTION) por cada <b>17 Litros</b> de água desmineralizada.<br>
+                <small>Níveis totais de referência: <b>1150 Lt</b> (FG01 Eletrólito) + <b>300 Lt</b> (FG02 CuMax) = <b>1450 Lt ± 50 Lt</b>.</small>
+            </article>
+        </section>
+
+        <section class="quick-actions">
+            <a href="troca_cones_cumax.htm" class="quick-card">
+                <span class="quick-icon">🔄</span>
+                <span class="quick-info">
+                    <h3>1. Trocar Cones para Espigas</h3>
+                    <span>Abrir instrução completa</span>
+                </span>
+            </a>
+            <article class="quick-card" onclick="filtrarPorTexto('Depósito Aditivo')">
+                <span class="quick-icon">🛢️</span>
+                <span class="quick-info">
+                    <h3>2. Depósito Aditivo</h3>
+                    <span>Verificar nível</span>
+                </span>
+            </article>
+            <a href="produt_co16.htm" class="quick-card">
+                <span class="quick-icon">🧪</span>
+                <span class="quick-info">
+                    <h3>3. Produtos CO16</h3>
+                    <span>Ver produtos químicos</span>
+                </span>
+            </a>
+            <a href="param_orig_co16.htm" class="quick-card">
+                <span class="quick-icon">📋</span>
+                <span class="quick-info">
+                    <h3>4. Parâmetros Originais</h3>
+                    <span>Valores de referência</span>
+                </span>
+            </a>
+        </section>
+
+        <nav class="filters">
+            <button class="filter-btn active" data-cat="todos">Todos</button>
+            <button class="filter-btn" data-cat="Eletrolito">💧 Eletrolito / Banho</button>
+            <button class="filter-btn" data-cat="Grua">🏗️ Grua / Mecânica</button>
+            <button class="filter-btn" data-cat="Processo">⚙️ Processo / Dureza</button>
+            <button class="filter-btn" data-cat="Procedimentos">📋 Procedimentos</button>
+            <span class="results-count" id="resultsCount"></span>
+        </nav>
+
+        <section class="cards-list" id="cardsContainer"></section>
+    </main>
+
+    <aside id="imageModal" class="modal" onclick="fecharModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modalImg" src="" alt="Imagem ampliada">
+    </aside>
+
+    <script src="dados_co16.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
